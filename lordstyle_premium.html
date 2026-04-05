@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lord Style Barbearia</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+}
+
+header {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(180deg, #000, #111);
+}
+
+h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #ccc;
+  font-size: 16px;
+}
+
+section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.services p {
+  margin: 8px 0;
+  color: #ddd;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button {
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.agendar {
+  background: #FFD700;
+  color: #000;
+}
+
+.agendar:hover {
+  transform: scale(1.05);
+}
+
+.pix-section {
+  background: #111;
+}
+
+.pix-box {
+  background: #000;
+  border: 1px solid #333;
+  padding: 25px;
+  display: inline-block;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255,215,0,0.1);
+}
+
+.copy-btn {
+  background: #FFD700;
+  color: #000;
+  margin-top: 10px;
+}
+
+.whatsapp-btn {
+  background: #25D366;
+  color: #000;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  font-size: 14px;
+  border-top: 1px solid #222;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Lord Style</h1>
+  <p class="subtitle">Estilo, presença e personalidade em cada corte</p>
+</header>
+
+<section class="services">
+  <h2>Serviços</h2>
+  <p>Corte masculino</p>
+  <p>Barba</p>
+  <p>Corte + Barba</p>
+  <p>Sobrancelha</p>
+</section>
+
+<section>
+  <h2>Agendamento</h2>
+  <p>Escolha seu horário:</p>
+
+  <div class="buttons">
+    <button class="agendar" onclick="agendar('10:00')">10:00</button>
+    <button class="agendar" onclick="agendar('11:00')">11:00</button>
+    <button class="agendar" onclick="agendar('14:00')">14:00</button>
+    <button class="agendar" onclick="agendar('15:00')">15:00</button>
+    <button class="agendar" onclick="agendar('16:00')">16:00</button>
+    <button class="agendar" onclick="agendar('17:00')">17:00</button>
+  </div>
+</section>
+
+<section class="pix-section">
+  <h2>Pagamento via Pix</h2>
+
+  <div class="pix-box">
+    <img src="qrcode.png" width="200">
+
+    <p><strong>Chave Pix:</strong><br>(11) 99015-7513</p>
+
+    <button class="copy-btn" onclick="copiarPix()">Copiar chave Pix</button>
+
+    <p style="margin-top:15px; font-size:14px;">
+      O agendamento será confirmado somente após a verificação do pagamento.
+    </p>
+
+    <p style="font-size:13px; color:#aaa;">
+      Após o envio, aguarde a confirmação pelo WhatsApp.
+    </p>
+
+    <button class="whatsapp-btn" onclick="enviarWhatsApp()">Já paguei</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Lord Style Barbearia — Todos os direitos reservados
+</footer>
+
+<script>
+let horarioSelecionado = "";
+
+function agendar(horario) {
+  horarioSelecionado = horario;
+  alert("Horário selecionado: " + horario);
+}
+
+function copiarPix() {
+  navigator.clipboard.writeText("11990157513");
+  alert("Chave Pix copiada!");
+}
+
+function enviarWhatsApp() {
+  if (!horarioSelecionado) {
+    alert("Selecione um horário primeiro!");
+    return;
+  }
+  let telefone = "5511990157513";
+  let mensagem = "Olá, fiz o pagamento.\nHorário: " + horarioSelecionado;
+  window.open("https://wa.me/" + telefone + "?text=" + encodeURIComponent(mensagem), "_blank");
+}
+</script>
+
+</body>
+</html>
